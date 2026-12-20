@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="猫眼">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
+  <title>猫眼终端</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/app.css">
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (!p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) {
+        location.replace(p + "/" + location.search + location.hash);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="猫眼终端画面"></canvas>
+
+  <div id="hud" hidden>
+    <div id="musicBar">
+      <button type="button" id="btnPick" class="chip">选歌</button>
+      <button type="button" id="btnPlay" class="chip">播放</button>
+      <button type="button" id="btnLrc" class="chip">歌词</button>
+      <button type="button" id="btnTalk" class="chip">说话</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </div>
+
+  <input id="musicFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" hidden>
+  <input id="lrcFile" type="file" accept=".lrc,.txt,text/plain" hidden>
+  <audio id="audio" playsinline preload="metadata"></audio>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
